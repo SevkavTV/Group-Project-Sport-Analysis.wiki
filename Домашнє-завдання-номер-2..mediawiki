@@ -6,7 +6,7 @@
 * float (float)
 * string (str)
 * boolean (bool)
-'''Не приміивні'''
+'''Не примітивні'''
 * array (numpu array / array from array)
 * list (list() / [])
 * tuple (tuple() / ())
