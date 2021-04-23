@@ -43,16 +43,303 @@
 * Countries - повертає список країн, включених до поточного тарифу.
   [
     {
-      "country_id": string, - індентифікаційний номер країни
-      "country_name": string - ім'я країни
+      "country_id": string, - ідентифікаційний номер країни
+      "country_name": string - ім'я країни, відповідно до ідентифікаційний номеру
     },
       ....
   ]
-* Competitions - повертає список підтримуваних змагань, включених до поточного тарифу.
-* Teams - повертає список доступних футбольних команд.
-* Players - повертає доступних гравців.
-* Standings - повертає турнірну таблицю ліг, включених до поточного тарифу.
+* Competitions - повертає список підтримуваних змагань для запитаної країни, включених до поточного тарифу.
+  [
+    {
+      "country_id": string, - ідентифікаційний номер країни
+      "country_name": atring, - ім'я країни, відповідно до ідентифікаційний номеру
+      "league_id": string, - ідентифікаційний номер ліги
+      "league_name": string, - назва ліги, відповідно до ідентифікаційний номеру
+    },
+      ....
+  ]
+* Teams - повертає список доступних футбольних команд для заданої ліги або список даних про задану футбольну команду.
+  [
+    {
+      "team_key": string, - ключ команди
+      "team_name": string, - назва команди
+      "team_badge": string, - посилання на логотип команди
+      "players": [
+        {
+          "player_key": int, - ключ гравця
+          "player_name": string, - ім'я гравця
+          "player_number": string, - номер гравця
+          "player_country": string, - батьківщина гравця
+          "player_type": string, - роль гравця
+          "player_age": string, - вік гравця
+          "player_match_played": string, - кількість зіграних матчів
+          "player_goals": string, - кількість забитих м'ячів
+          "player_yellow_cards": string, - кількість отриманих жовтих карток
+          "player_red_cards": string, - кількість отриманих червоних карток
+        },
+	  ....
+      "coaches": [
+        {
+          "coach_name": string, - ім'я тренера
+          "coach_country": string, - батьківщина тренера
+          "coach_age": "string, - вік тренера
+        }
+      ]
+    },
+      ....
+  ]
+* Players - повертає дані про гравця за його ключем або ім'ям.
+  [
+    {
+      "player_key": int, - ключ гравця
+      "player_name": string, - ім'я гравця
+      "player_number": string, - номер гравця
+      "player_country": string, - батьківщина гравця
+      "player_type": string, - роль гравця
+      "player_age": string, - вік гравця
+      "player_match_played": string, - кількість зіграних матчів
+      "player_goals": string, - кількість забитих м'ячів
+      "player_yellow_cards": string, - кількість отриманих жовтих карток
+      "player_red_cards": string, - кількість отриманих червоних карток
+      "team_name": string, - ім'я поточної команди
+      "team_key": string, - ключ поточної команди
+    }
+  ]
 * Events (Results / Fixtures) - повертає список подій, включених до поточного тарифу.
+  [
+    {
+      "match_id": "194200",
+      "country_id": "41",
+      "country_name": "England",
+      "league_id": "148",
+      "league_name": "Premier League",
+      "match_date": "2019-04-01",
+      "match_status": "Finished",
+      "match_time": "21:00",
+      "match_hometeam_id": "2617",
+      "match_hometeam_name": "Arsenal",
+      "match_hometeam_score": "2 ",
+      "match_awayteam_name": "Newcastle",
+      "match_awayteam_id": "2630",
+      "match_awayteam_score": " 0",
+      "match_hometeam_halftime_score": "1",
+      "match_awayteam_halftime_score": "0",
+      "match_hometeam_extra_score": "1",
+      "match_awayteam_extra_score": "0",
+      "match_hometeam_penalty_score": "",
+      "match_awayteam_penalty_score": "",
+      "match_hometeam_ft_score": "",
+      "match_awayteam_ft_score": "",
+      "match_hometeam_system": "3 - 4 - 2 - 1",
+      "match_awayteam_system": "5 - 4 - 1",
+      "match_live": "0",
+      "match_round": "Round 32",
+      "match_stadium": "",
+      "match_referee": "",
+      "team_home_badge": "https://apiv2.apifootball.com/badges/2617_arsenal.png",
+      "team_away_badge": "https://apiv2.apifootball.com/badges/2630_newcastle.png",
+      "league_logo": "https://apiv2.apifootball.com/badges/logo_leagues/148_premier-league.png",
+      "country_logo": "https://apiv2.apifootball.com/badges/logo_leagues/41_england.png",
+      "goalscorer": [
+        {
+          "time": "30",
+          "home_scorer": "Ramsey A.",
+          "score": "1 - 0",
+          "away_scorer": "",
+          "info": ""
+        },
+        {
+          "time": "83",
+          "home_scorer": "Lacazette A.",
+          "score": "2 - 0",
+          "away_scorer": "",
+          "info": ""
+        }
+      ],
+      "cards": [
+        {
+          "time": "59",
+          "home_fault": "Monreal N.",
+          "card": "yellow card",
+          "away_fault": "",
+          "info": ""
+        },
+        {
+          "time": "71",
+          "home_fault": "Kolasinac S.",
+          "card": "yellow card",
+          "away_fault": "",
+          "info": ""
+        }
+      ],
+      "substitutions": {
+        "home": [
+          {
+            "time": "61",
+            "substitution": "Iwobi A. | Aubameyang P."
+          },
+          {
+            "time": "67",
+            "substitution": "Ramsey A. | Elneny M."
+          },
+          {
+            "time": "84",
+            "substitution": "Ozil M. | Mkhitaryan H."
+          }
+        ],
+        "away": [
+          {
+            "time": "67",
+            "substitution": "Hayden I. | Ki Sung-Yong"
+          },
+          {
+            "time": "75",
+            "substitution": "Ritchie M. | Kenedy"
+          },
+          {
+            "time": "77",
+            "substitution": "Perez A. | Muto Y."
+          }
+        ]
+      },
+      "lineup": {
+        "home": {
+          "starting_lineups": [
+            {
+              "lineup_player": "Guendouzi M.",
+              "lineup_number": "29",
+              "lineup_position": "7"
+            },
+            ....
+        ],
+        "substitutes": [
+          {
+            "lineup_player": "Aubameyang P.",
+            "lineup_number": "14",
+            "lineup_position": ""
+          },
+          ....
+        ],
+        "coach": [
+          {
+            "lineup_player": "Emery U.",
+            "lineup_number": "-1",
+            "lineup_position": ""
+          }
+        ],
+        "missing_players": [
+          {
+            "lineup_player": "Bellerin H.",
+            "lineup_number": "-1",
+            "lineup_position": ""
+          },
+          ....
+        ]
+      },
+      "away": {
+        "starting_lineups": [
+          {
+            "lineup_player": "Almiron M.",
+            "lineup_number": "24",
+            "lineup_position": "10"
+          },
+          ....
+        ],
+        "substitutes": [
+          {
+            "lineup_player": "Darlow K. (G)",
+            "lineup_number": "26",
+            "lineup_position": ""
+          },
+          ....
+        ],
+        "coach": [
+          {
+            "lineup_player": "Benitez R.",
+            "lineup_number": "-1",
+            "lineup_position": ""
+          }
+        ],
+        "missing_players": [
+          {
+            "lineup_player": "Longstaff S.",
+            "lineup_number": "-1",
+            "lineup_position": ""
+          },
+            ....
+          ]
+        }
+      },
+      "statistics": [
+        {
+          "type": "Ball Possession",
+          "home": "70%",
+          "away": "30%"
+        },
+        {
+          "type": "Goal Attempts",
+          "home": "6",
+          "away": "3"
+        },
+        {
+          "type": "Shots on Goal",
+          "home": "4",
+          "away": "1"
+        },
+        {
+          "type": "Shots off Goal",
+          "home": "1",
+          "away": "2"
+        },
+        {
+          "type": "Blocked Shots",
+          "home": "1",
+          "away": "0"
+        },
+        {
+          "type": "Free Kicks",
+          "home": "10",
+          "away": "12"
+        },
+        {
+          "type": "Corner Kicks",
+          "home": "5",
+          "away": "2"
+        },
+        {
+          "type": "Offsides",
+          "home": "2",
+          "away": "1"
+        },
+        {
+          "type": "Goalkeeper Saves",
+          "home": "1",
+          "away": "2"
+        },
+        {
+          "type": "Fouls",
+          "home": "11",
+          "away": "9"
+        },
+        {
+          "type": "Yellow Cards",
+          "home": "2",
+          "away": "0"
+        },
+        {
+          "type": "Total Passes",
+          "home": "657",
+          "away": "272"
+        },
+        {
+          "type": "Tackles",
+          "home": "11",
+          "away": "18"
+        }
+      ]
+    },
+    .....
+  ]
 * Lineups - повертає склади однієї події.
 * Statistics - повертає статистику однієї події.
 * Odds - повертає коефіцієнти (1x2, BTS, O / U, AH) для подій, включених до поточного тарифу.
