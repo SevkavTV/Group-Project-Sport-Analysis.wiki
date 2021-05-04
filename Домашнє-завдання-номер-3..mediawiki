@@ -12,7 +12,7 @@
 * analyze_shots() - метод візуалізує на графіку вплив кількості ударі на результат матчу.
 
 
-=='''Необхідна струкура даних'''==
+=='''Необхідна струкура даних та абстрактного типу даних'''==
 
 
 [[https://github.com/SevkavTV/Group-Project-Sport-Analysis/blob/main/images/ADT_and_data(1).png]]
