@@ -15,4 +15,4 @@
 =='''Необхідна струкура даних'''==
 
 
-[[https://github.com/SevkavTV/Group-Project-Sport-Analysis/blob/main/images/diagram-1.png]]
+[[https://github.com/SevkavTV/Group-Project-Sport-Analysis/blob/main/images/ADT_and_data(1).png]]
